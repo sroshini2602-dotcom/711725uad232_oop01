@@ -1,3 +1,4 @@
+
 class Book:
     def __init__(self, title, author, copies):
         self.title = title
@@ -11,6 +12,11 @@ class Book:
     def borrow(self):
         if self._copies > 0:
             self._copies -= 1
+            return True
+        return False
+
+    def give_back(self):
+        self._copies += 1
 
     def describe(self):
         return f"{self.title} by {self.author} ({self.available} available)"
